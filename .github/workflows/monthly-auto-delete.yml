@@ -1,0 +1,29 @@
+name: Monthly Auto Delete
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+jobs:
+  run-auto-delete:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Supabase auto-delete worker
+        env:
+          SUPABASE_PROJECT_URL: ${{ secrets.SUPABASE_PROJECT_URL }}
+          AUTO_DELETE_WORKER_TOKEN: ${{ secrets.AUTO_DELETE_WORKER_TOKEN }}
+        run: |
+          if [ -z "$SUPABASE_PROJECT_URL" ]; then
+            echo "Missing SUPABASE_PROJECT_URL secret"
+            exit 1
+          fi
+
+          if [ -z "$AUTO_DELETE_WORKER_TOKEN" ]; then
+            echo "Missing AUTO_DELETE_WORKER_TOKEN secret"
+            exit 1
+          fi
+
+          curl -sS -X POST "$SUPABASE_PROJECT_URL/functions/v1/auto-delete-worker" \
+            -H "Authorization: Bearer $AUTO_DELETE_WORKER_TOKEN" \
+            -H "Content-Type: application/json"

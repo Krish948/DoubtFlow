@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 33% 97%;
+    --foreground: 210 28% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 28% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 28% 14%;
+
+    --primary: 200 82% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 42 30% 91%;
+    --secondary-foreground: 210 28% 20%;
+
+    --muted: 44 28% 94%;
+    --muted-foreground: 210 10% 43%;
+
+    --accent: 25 92% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 74% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 25% 85%;
+    --input: 35 25% 85%;
+    --ring: 200 82% 42%;
+
+    --radius: 0.9rem;
+
+    --sidebar-background: 205 45% 12%;
+    --sidebar-foreground: 42 24% 88%;
+    --sidebar-primary: 200 82% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 205 28% 18%;
+    --sidebar-accent-foreground: 44 20% 90%;
+    --sidebar-border: 205 20% 22%;
+    --sidebar-ring: 200 82% 48%;
+
+    /* Custom tokens */
+    --success: 152 58% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 34 95% 50%;
+    --warning-foreground: 0 0% 10%;
+    --info: 206 82% 48%;
+    --info-foreground: 0 0% 100%;
+
+    --gradient-hero: linear-gradient(125deg, hsl(200 82% 44%), hsl(188 72% 44%), hsl(165 60% 42%));
+    --gradient-card: linear-gradient(140deg, hsl(0 0% 100%), hsl(42 35% 96%));
+    --gradient-accent: linear-gradient(140deg, hsl(25 92% 52%), hsl(15 88% 54%));
+
+    --shadow-soft: 0 2px 12px -3px hsl(210 28% 14% / 0.08), 0 4px 8px -5px hsl(210 28% 14% / 0.05);
+    --shadow-card: 0 8px 24px -12px hsl(205 45% 22% / 0.25), 0 3px 8px -4px hsl(210 28% 14% / 0.08);
+    --shadow-elevated: 0 12px 34px -10px hsl(200 82% 42% / 0.28);
+
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+  }
+
+  .dark {
+    --background: 205 33% 9%;
+    --foreground: 42 25% 92%;
+    --card: 204 25% 13%;
+    --card-foreground: 42 25% 92%;
+    --popover: 204 25% 13%;
+    --popover-foreground: 42 25% 92%;
+    --primary: 198 78% 63%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 205 18% 18%;
+    --secondary-foreground: 42 20% 85%;
+    --muted: 205 18% 16%;
+    --muted-foreground: 42 10% 62%;
+    --accent: 27 82% 56%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 205 20% 24%;
+    --input: 205 20% 24%;
+    --ring: 198 78% 63%;
+    --sidebar-background: 205 40% 7%;
+    --sidebar-foreground: 42 20% 85%;
+    --sidebar-primary: 198 78% 63%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 205 22% 14%;
+    --sidebar-accent-foreground: 42 15% 90%;
+    --sidebar-border: 205 20% 16%;
+    --sidebar-ring: 198 78% 63%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 12% -10%, hsl(var(--primary) / 0.14), transparent 35%),
+      radial-gradient(circle at 88% 0%, hsl(var(--accent) / 0.1), transparent 32%),
+      linear-gradient(180deg, hsl(var(--background)), hsl(var(--background)));
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .app-shell {
+    @apply min-h-screen;
+  }
+
+  .app-main {
+    @apply relative;
+  }
+
+  .page-shell {
+    @apply container py-8 md:py-10;
+  }
+
+  .page-header {
+    @apply mb-6 rounded-2xl border border-border/70 bg-card/70 p-5 shadow-soft backdrop-blur-sm;
+  }
+
+  .panel-surface {
+    @apply rounded-2xl border border-border/70 bg-card/75 shadow-card backdrop-blur-sm;
+  }
+
+  .nav-pill {
+    @apply rounded-full border border-transparent px-3 py-1.5 text-sm font-semibold text-muted-foreground transition-all hover:border-border/80 hover:bg-card hover:text-foreground;
+  }
+
+  /* Simplified & User-Friendly Components */
+  .card-simple {
+    @apply rounded-2xl border border-border/50 bg-card/50 p-5 shadow-soft;
+  }
+
+  .stat-card {
+    @apply rounded-2xl border border-border/50 bg-gradient-to-br from-background to-card/30 p-4 shadow-soft;
+  }
+
+  .form-group {
+    @apply space-y-2;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-foreground;
+  }
+
+  .form-description {
+    @apply text-xs text-muted-foreground;
+  }
+
+  .section-title {
+    @apply font-display text-lg font-bold text-foreground mb-4;
+  }
+
+  .section-divider {
+    @apply my-6 border-t border-border/40;
+  }
+
+  .action-group {
+    @apply flex flex-col gap-2 sm:flex-row sm:gap-3;
+  }
+
+  .priority-alert {
+    @apply rounded-xl border border-warning/30 bg-warning/5 p-3 flex gap-2;
+  }
+
+  .empty-state {
+    @apply rounded-2xl border border-border/40 bg-card/40 p-8 text-center;
+  }
+
+  .badge-subtle {
+    @apply rounded-lg bg-muted/40 px-2 py-1 text-xs font-medium text-muted-foreground;
+  }
+
+  .scroll-x {
+    @apply overflow-x-auto whitespace-nowrap;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html.high-contrast {
+  filter: contrast(1.12) saturate(1.05);
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Theme Font Size Classes */
+html.font-sm {
+  --font-size-base: 14px;
+  font-size: 14px;
+}
+
+html.font-base {
+  --font-size-base: 16px;
+  font-size: 16px;
+}
+
+html.font-lg {
+  --font-size-base: 18px;
+  font-size: 18px;
+}
+
+html.font-xl {
+  --font-size-base: 20px;
+  font-size: 20px;
+}
+
+/* Border Radius Classes */
+html.radius-sm {
+  --radius: 0.5rem;
+}
+
+html.radius-md {
+  --radius: 0.9rem;
+}
+
+html.radius-lg {
+  --radius: 1.2rem;
+}
+
+html.radius-full {
+  --radius: 9999px;
+}
+
+/* Layout Density Classes */
+html.density-compact {
+  --spacing-multiplier: 0.75;
+}
+
+html.density-normal {
+  --spacing-multiplier: 1;
+}
+
+html.density-spacious {
+  --spacing-multiplier: 1.5;
+}
+
+/* Compact Mode */
+html.compact-mode {
+  --component-scale: 0.9;
+}
+
+/* Animation Controls */
+html.no-animations * {
+  animation: none !important;
+}
+
+html.no-transitions * {
+  transition: none !important;
+}
+
+/* Color Scheme Classes */
+html.color-blue {
+  --primary: 200 82% 42%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 25 92% 52%;
+}
+
+html.dark.color-blue {
+  --primary: 198 78% 63%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 27 82% 56%;
+}
+
+html.color-purple {
+  --primary: 280 85% 55%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 350 90% 50%;
+}
+
+html.dark.color-purple {
+  --primary: 280 90% 70%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 350 95% 65%;
+}
+
+html.color-emerald {
+  --primary: 160 84% 39%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 40 95% 60%;
+}
+
+html.dark.color-emerald {
+  --primary: 160 84% 55%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 40 95% 70%;
+}

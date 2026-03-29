@@ -1,0 +1,9 @@
+{
+  "name": "DoubtFlow",
+  "short_name": "DoubtFlow",
+  "description": "AI-powered academic doubt-solving community",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fc",
+  "theme_color": "#3450c9"
+}

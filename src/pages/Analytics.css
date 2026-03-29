@@ -1,0 +1,23 @@
+.chart-bar {
+  width: var(--bar-width, 0%);
+}
+
+.chart-bar-primary {
+  @apply bg-primary h-full transition-all;
+  width: var(--bar-width, 0%);
+}
+
+.chart-bar-accent {
+  @apply bg-accent h-full transition-all;
+  width: var(--bar-width, 0%);
+}
+
+.chart-bar-success {
+  @apply bg-success h-full transition-all;
+  width: var(--bar-width, 0%);
+}
+
+.chart-bar-warning {
+  @apply bg-warning h-full transition-all;
+  width: var(--bar-width, 0%);
+}
